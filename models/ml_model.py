@@ -1,17 +1,46 @@
 from sklearn.tree import DecisionTreeClassifier
-import numpy as np
 
-X = np.array([
-    [7.2, 3.1, 25],
-    [6.1, 7.5, 27],
-    [7.8, 2.0, 24],
-    [5.5, 10.0, 28]
-])
+# =================================================
+# TRAINING DATA
+# =================================================
 
-y = ["Safe", "Unsafe", "Safe", "Unsafe"]
+X = [
+
+    # SAFE WATER
+    [7.0, 2.0, 25, 300],
+    [7.2, 1.5, 24, 250],
+    [6.8, 3.0, 26, 350],
+
+    # UNSAFE WATER
+    [4.5, 8.0, 35, 1200],
+    [9.5, 10.0, 40, 1500],
+    [5.0, 7.5, 38, 1100],
+]
+
+y = [
+    "Safe",
+    "Safe",
+    "Safe",
+
+    "Unsafe",
+    "Unsafe",
+    "Unsafe",
+]
+
+# =================================================
+# MODEL
+# =================================================
 
 model = DecisionTreeClassifier()
+
 model.fit(X, y)
 
-def predict(ph, turbidity, temperature):
-    return model.predict([[ph, turbidity, temperature]])[0]
+# =================================================
+# PREDICTION FUNCTION
+# =================================================
+
+def predict(features):
+
+    prediction = model.predict(features)
+
+    return prediction[0]
